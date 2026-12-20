@@ -66,12 +66,12 @@ Built by [BTWideas](https://odoo.btwidea.com/) (parent studio: [btwidea.com](htt
   "mcpServers": {
     "odoo-json2": {
       "command": "python",
-      "args": ["/path/to/btwidea_mcp_server/bridges/json2_bridge.py"],
+      "args": ["/path/to/repo/btwidea_mcp_server/bridges/json2_bridge.py"],
       "env": {
         "ODOO_URL": "https://mycompany.odoo.com",
         "ODOO_DB": "mycompany",
         "ODOO_API_KEY": "<your-odoo-api-key>",
-        "MCP_POLICY_FILE": "/path/to/btwidea_mcp_server/examples/policy.readonly.json"
+        "MCP_POLICY_FILE": "/path/to/repo/examples/policy.readonly.json"
       }
     }
   }
@@ -104,14 +104,22 @@ python scripts/smoke_test_mcp.py --url http://localhost:8069 --token <PASTE_YOUR
 
 ```bash
 # Offline pure-Python unit tests (mcp_core + JSON-2 bridge)
-python -m unittest tests/test_mcp_core_unit.py tests/test_json2_bridge_unit.py -v
+python -m unittest discover -s btwidea_mcp_server/tests -p "test_*_unit.py" -v
 
-# Odoo 18 integration tests inside Docker
+# Odoo 18/19/20 integration tests inside Docker (mount repo root as extra-addons)
 odoo -d test_mcp --test-enable --stop-after-init -i btwidea_mcp_server --test-tags=/btwidea_mcp_server
 
 # Build clean Apps Store zip under dist/
 python scripts/build_dist.py
 ```
+
+## Branches (Odoo Apps Store GitHub Sync)
+
+This repository follows the official Odoo Apps Store layout (`btwidea_mcp_server/__manifest__.py` at root level):
+
+- `18.0` (and `main`) — Odoo 18.0 (`18.0.1.0.0`)
+- `19.0` — Odoo 19.0 (`19.0.1.0.0`)
+- `20.0` — Odoo 20.0 (`20.0.1.0.0`)
 
 ## Documentation & Support
 
