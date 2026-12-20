@@ -16,7 +16,7 @@ jobs:
       - name: Run pure-Python mcp_core and JSON-2 bridge tests
         run: python -m unittest tests/test_mcp_core_unit.py tests/test_json2_bridge_unit.py -v
 
-  odoo18-integration:
+  odoo-integration:
     runs-on: ubuntu-latest
     services:
       db:
@@ -36,13 +36,26 @@ jobs:
       - uses: actions/checkout@v4
         with:
           path: addons/btwidea_mcp_server
-      - name: Run Odoo 18 install and HttpCase integration tests
+      - name: Detect Odoo major version from __manifest__.py
+        id: ver
+        run: |
+          python3 - <<'EOF'
+          import ast, os
+          m = ast.literal_eval(open("addons/btwidea_mcp_server/__manifest__.py", encoding="utf-8").read())
+          major = m["version"].split(".")[0]
+          demo_flag = "--without-demo=all" if int(major) <= 18 else "--without-demo=True"
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as fh:
+              fh.write(f"major={major}\n")
+              fh.write(f"demo_flag={demo_flag}\n")
+          EOF
+      - name: Run Odoo install and HttpCase integration tests
         run: |
           docker run --rm --network host \
             -v "$PWD/addons:/mnt/extra-addons:ro" \
             -e HOST=127.0.0.1 -e USER=odoo -e PASSWORD=odoo \
-            odoo:18.0 \
+            "odoo:${{ steps.ver.outputs.major }}.0" \
             odoo --db_host=127.0.0.1 --db_user=odoo --db_password=odoo \
+            --http-interface=127.0.0.1 \
             -d test_mcp_ci --init=btwidea_mcp_server \
             --test-enable --test-tags=/btwidea_mcp_server \
-            --stop-after-init --without-demo=all
+            --stop-after-init "${{ steps.ver.outputs.demo_flag }}"
