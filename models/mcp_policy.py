@@ -156,9 +156,10 @@ class BtwideaMcpModelRule(models.Model):
         help='Optional JSON/Python literal domain ALWAYS ANDed onto every read/search/update/delete, e.g. [["active", "=", true]].',
     )
 
-    _sql_constraints = [
-        ('policy_model_unique', 'unique(policy_id, model_id)', 'A rule for this model already exists in this policy.'),
-    ]
+    _policy_model_unique = models.Constraint(
+        'unique(policy_id, model_id)',
+        'A rule for this model already exists in this policy.',
+    )
 
     @api.constrains('model_id')
     def _check_not_hard_denied(self):

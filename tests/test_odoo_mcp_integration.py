@@ -26,7 +26,7 @@ class TestOdooMcpIntegration(HttpCase):
             'name': 'MCP Analyst',
             'login': 'mcp_analyst_test',
             'email': 'mcp_analyst@example.test',
-            'groups_id': [(6, 0, [self.env.ref('base.group_user').id])],
+            'group_ids': [(6, 0, [self.env.ref('base.group_user').id])],
         })
 
         # Create policy with read/search/aggregate on res.partner only (default-deny everything else)
