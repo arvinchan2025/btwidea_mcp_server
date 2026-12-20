@@ -10,6 +10,8 @@
 | External API | XML-RPC / JSON-RPC + native `auth='bearer'` | `/json/2/<model>/<method>` (`auth='bearer'`) | `/json/2/<model>/<method>` (`auth='bearer'`, `bearer_scope='rpc'`) |
 | Grouping API | `read_group(..., lazy=False)` | `formatted_read_group` | `formatted_read_group` |
 | Default auth models | `res.users.apikeys`, `auth_totp.*` | + `auth_passkey.key` (hard-denied) | + `auth_passkey.key` (hard-denied) |
+| Config parameters | `get_param()` / `set_param()` | `get_param()` / `set_param()` | Typed only: `get_bool/int/float/str`, `set_bool/int/float/str` |
+| Settings action target | `target="inline"` | `target="current"` (`inline` removed) | `target="current"` |
 | CLI demo flag | `--without-demo=all` | `--without-demo=True` | `--without-demo=True` |
 
 ## How `btwidea_mcp_server` Stays Ready
