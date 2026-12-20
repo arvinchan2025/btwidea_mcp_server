@@ -2,12 +2,15 @@
 
 ## Key Breaking Changes Across Target Versions
 
-| Area | Odoo 18.0 | Odoo 19.0 | Odoo 20.0 |
+| Area | Odoo 18.0 (`18.0-20261215`) | Odoo 19.0 (`19.0-20261215`) | Odoo 20.0 (`20.0-20261215`) |
 | --- | --- | --- | --- |
-| Access control | `ir.model.access.csv` + `ir.rule` XML | `ir.model.access.csv` + `ir.rule` (merged in late 19.4/20) | Unified `ir.access` (`ir.rule` removed) |
-| External API | XML-RPC / JSON-RPC + native `auth='bearer'` | JSON-2 API (`/json/2/<model>/<method>`) introduced; XML-RPC/JSON-RPC deprecated | JSON-2 primary; `db` RPC service removed |
-| Grouping API | `read_group(..., lazy=False)` | `formatted_read_group` introduced | `formatted_read_group` |
-| Backend views | `<list>` replaces `<tree>`; `invisible="..."` replaces `attrs` | `<list>` | `<list>` |
+| Access control | `ir.model.access.csv` + `ir.rule` XML | `ir.model.access.csv` + `ir.rule` | Unified `ir.access.csv` (`id,name,model_id,group_id/id,operation,domain`; `ir.rule` removed) |
+| SQL constraints | `_sql_constraints = [...]` | `models.Constraint(...)` (`_sql_constraints` removed) | `models.Constraint(...)` |
+| Groups / Users | `res.groups.category_id`, `.users`, `res.users.groups_id` | `res.groups.privilege_id`, `.user_ids`, `res.users.group_ids` | `res.groups.privilege_id`, `.user_ids`, `res.users.group_ids` |
+| External API | XML-RPC / JSON-RPC + native `auth='bearer'` | `/json/2/<model>/<method>` (`auth='bearer'`) | `/json/2/<model>/<method>` (`auth='bearer'`, `bearer_scope='rpc'`) |
+| Grouping API | `read_group(..., lazy=False)` | `formatted_read_group` | `formatted_read_group` |
+| Default auth models | `res.users.apikeys`, `auth_totp.*` | + `auth_passkey.key` (hard-denied) | + `auth_passkey.key` (hard-denied) |
+| CLI demo flag | `--without-demo=all` | `--without-demo=True` | `--without-demo=True` |
 
 ## How `btwidea_mcp_server` Stays Ready
 

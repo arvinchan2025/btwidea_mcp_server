@@ -70,6 +70,7 @@ HARD_DENIED_MODELS = frozenset({
     'res.users.apikeys.description',
     'res.users.identitycheck',
     'auth_oauth.provider',
+    'auth_passkey.key',
     'auth_totp.device',
     'auth_totp.wizard',
     # System configuration & code execution
