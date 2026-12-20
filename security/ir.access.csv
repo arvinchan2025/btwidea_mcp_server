@@ -1,0 +1,7 @@
+id,name,model_id,group_id/id,operation,domain
+access_btwidea_mcp_policy_admin,btwidea.mcp.policy.admin,btwidea.mcp.policy,group_mcp_admin,crud,
+access_btwidea_mcp_model_rule_admin,btwidea.mcp.model.rule.admin,btwidea.mcp.model.rule,group_mcp_admin,crud,
+access_btwidea_mcp_token_admin,btwidea.mcp.token.admin,btwidea.mcp.token,group_mcp_admin,crud,
+access_btwidea_mcp_token_wizard_admin,btwidea.mcp.token.reveal.wizard.admin,btwidea.mcp.token.reveal.wizard,group_mcp_admin,crud,
+access_btwidea_mcp_perm_preview_admin,btwidea.mcp.permission.preview.wizard.admin,btwidea.mcp.permission.preview.wizard,group_mcp_admin,crud,
+access_btwidea_mcp_log_admin,btwidea.mcp.log.admin,btwidea.mcp.log,group_mcp_admin,rd,

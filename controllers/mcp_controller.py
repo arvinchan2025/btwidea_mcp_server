@@ -40,14 +40,11 @@ _RATE_LIMITER = SlidingWindowRateLimiter(window_seconds=60.0)
 
 
 def _bool_param(icp: Any, key: str, default: bool = False) -> bool:
-    raw = icp.get_param(key)
-    if raw is None or raw is False:
-        return default
-    return str(raw).strip().lower() in ('1', 'true', 'yes', 'on')
+    return bool(icp.get_bool(key, default=default))
 
 
 def _origin_list(icp: Any) -> list[str]:
-    raw = icp.get_param('btwidea_mcp_server.allowed_origins') or ''
+    raw = icp.get_str('btwidea_mcp_server.allowed_origins', default='') or ''
     return [item.strip() for item in str(raw).split(',') if item.strip()]
 
 
@@ -217,7 +214,7 @@ class BtwideaMcpController(http.Controller):
                     status=401,
                     headers={'WWW-Authenticate': 'Bearer', **cors},
                 )
-            default_policy_id = int(icp.get_param('btwidea_mcp_server.default_apikey_policy_id') or 0)
+            default_policy_id = icp.get_int('btwidea_mcp_server.default_apikey_policy_id', default=0)
             policy_rec = su_env['btwidea.mcp.policy'].browse(default_policy_id).exists()
             if not policy_rec or not policy_rec.active:
                 return _json_response(

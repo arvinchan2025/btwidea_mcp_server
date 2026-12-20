@@ -71,7 +71,7 @@ class BtwideaMcpToken(models.Model):
                 raise ValidationError(_('Public users cannot be assigned MCP tokens.'))
 
     def _compute_config_snippet(self):
-        base_url = self.env['ir.config_parameter'].sudo().get_param('web.base.url') or 'http://localhost:8069'
+        base_url = self.env['ir.config_parameter'].sudo().get_str('web.base.url', default='http://localhost:8069') or 'http://localhost:8069'
         endpoint = f"{base_url.rstrip('/')}/mcp"
         generic = json.dumps({
             'mcpServers': {

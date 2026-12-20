@@ -1,6 +1,6 @@
 {
     'name': 'BTWIdea MCP Server',
-    'version': '19.0.1.0.0',
+    'version': '20.0.1.0.0',
     'category': 'Technical/Integration',
     'summary': 'Default-deny, fine-grained Model Context Protocol (MCP) server for Odoo 18 (19/20 ready).',
     'description': """
@@ -30,7 +30,7 @@ security model:
     'depends': ['base'],
     'data': [
         'security/mcp_security.xml',
-        'security/ir.model.access.csv',
+        'security/ir.access.csv',
         'data/mcp_defaults.xml',
         'views/mcp_policy_views.xml',
         'views/mcp_token_views.xml',

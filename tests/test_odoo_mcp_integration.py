@@ -17,9 +17,9 @@ class TestOdooMcpIntegration(HttpCase):
         super().setUp()
         _RATE_LIMITER.reset()
         self.icp = self.env['ir.config_parameter'].sudo()
-        self.icp.set_param('btwidea_mcp_server.enabled', 'True')
-        self.icp.set_param('btwidea_mcp_server.allowed_origins', 'https://trusted.example')
-        self.icp.set_param('btwidea_mcp_server.allow_odoo_apikeys', 'False')
+        self.icp.set_bool('btwidea_mcp_server.enabled', True)
+        self.icp.set_str('btwidea_mcp_server.allowed_origins', 'https://trusted.example')
+        self.icp.set_bool('btwidea_mcp_server.allow_odoo_apikeys', False)
 
         # Create a restricted internal user (NOT admin / NOT superuser)
         self.analyst = self.env['res.users'].create({
@@ -66,13 +66,13 @@ class TestOdooMcpIntegration(HttpCase):
 
     def test_01_kill_switch_and_transport_guards(self):
         # Kill-switch OFF returns 503
-        self.icp.set_param('btwidea_mcp_server.enabled', 'False')
+        self.icp.set_bool('btwidea_mcp_server.enabled', False)
         self.assertEqual(self.url_open('/mcp/health').status_code, 503)
         resp = self._post_mcp({'jsonrpc': '2.0', 'id': 1, 'method': 'ping'}, token=self.plain_token)
         self.assertEqual(resp.status_code, 503)
 
         # Enable server
-        self.icp.set_param('btwidea_mcp_server.enabled', 'True')
+        self.icp.set_bool('btwidea_mcp_server.enabled', True)
         self.assertEqual(self.url_open('/mcp/health').status_code, 200)
 
         # DNS rebinding: untrusted browser Origin -> 403
