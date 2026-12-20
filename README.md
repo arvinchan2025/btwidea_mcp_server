@@ -71,7 +71,7 @@ Built by [BTWideas](https://odoo.btwidea.com/) (parent studio: [btwidea.com](htt
         "ODOO_URL": "https://mycompany.odoo.com",
         "ODOO_DB": "mycompany",
         "ODOO_API_KEY": "<your-odoo-api-key>",
-        "MCP_POLICY_FILE": "/path/to/policy.json"
+        "MCP_POLICY_FILE": "/path/to/btwidea_mcp_server/examples/policy.readonly.json"
       }
     }
   }

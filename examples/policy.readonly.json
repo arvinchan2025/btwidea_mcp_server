@@ -1,0 +1,24 @@
+{
+  "name": "json2-readonly-starter",
+  "active": true,
+  "models": {
+    "res.partner": {
+      "operations": ["read", "search", "aggregate"],
+      "max_limit": 50,
+      "max_response_bytes": 131072,
+      "allowed_fields": [
+        "id",
+        "name",
+        "display_name",
+        "is_company",
+        "company_type",
+        "email",
+        "phone",
+        "city",
+        "country_id",
+        "active"
+      ],
+      "extra_domain": [["active", "=", true]]
+    }
+  }
+}
