@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_btwidea_mcp_policy_list" model="ir.ui.view">
+        <field name="name">btwidea.mcp.policy.list</field>
+        <field name="model">btwidea.mcp.policy</field>
+        <field name="arch" type="xml">
+            <list string="MCP Access Policies">
+                <field name="name"/>
+                <field name="active"/>
+                <field name="rule_count"/>
+                <field name="token_count"/>
+                <field name="description"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_btwidea_mcp_policy_form" model="ir.ui.view">
+        <field name="name">btwidea.mcp.policy.form</field>
+        <field name="model">btwidea.mcp.policy</field>
+        <field name="arch" type="xml">
+            <form string="MCP Access Policy">
+                <header>
+                    <button name="action_add_safe_partner_preset"
+                            type="object"
+                            string="Add Read-Only Partner Preset"
+                            class="btn-secondary"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="e.g. Sales Read-Only Analyst"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="active"/>
+                            <field name="rule_count"/>
+                        </group>
+                        <group>
+                            <field name="token_count"/>
+                        </group>
+                    </group>
+                    <field name="description" placeholder="Describe the purpose and scope of this default-deny policy..."/>
+                    <notebook>
+                        <page string="Model Rules (Default-Deny Allowlist)">
+                            <field name="rule_ids">
+                                <list editable="bottom">
+                                    <field name="active"/>
+                                    <field name="model_id" options="{'no_create': True}"/>
+                                    <field name="allow_read" string="Read"/>
+                                    <field name="allow_search" string="Search"/>
+                                    <field name="allow_aggregate" string="Agg"/>
+                                    <field name="allow_create" string="Create"/>
+                                    <field name="allow_write" string="Write"/>
+                                    <field name="allow_unlink" string="Delete"/>
+                                    <field name="max_limit" string="Limit"/>
+                                    <field name="max_response_bytes" optional="hide"/>
+                                    <field name="allowed_fields" optional="show"/>
+                                    <field name="denied_fields" optional="hide"/>
+                                    <field name="writable_fields" optional="hide"/>
+                                    <field name="extra_domain" optional="show"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_btwidea_mcp_policy" model="ir.actions.act_window">
+        <field name="name">Policies</field>
+        <field name="res_model">btwidea.mcp.policy</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

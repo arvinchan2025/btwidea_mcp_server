@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form_mcp" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.btwidea.mcp</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="inside">
+                <app data-string="MCP Server" string="MCP Server" name="btwidea_mcp_server" groups="btwidea_mcp_server.group_mcp_admin">
+                    <block title="Endpoint &amp; Origin Protection" name="mcp_endpoint_block">
+                        <setting id="mcp_enabled_setting" help="Enable the Streamable HTTP /mcp endpoint. Disabled by default (fail-closed).">
+                            <field name="mcp_enabled"/>
+                        </setting>
+                        <setting id="mcp_allowed_origins_setting" help="Comma-separated browser origins allowed for CORS and DNS-rebinding checks. Blank = CLI/desktop + localhost only.">
+                            <field name="mcp_allowed_origins" placeholder="https://app.example.com"/>
+                        </setting>
+                    </block>
+                    <block title="Authentication &amp; Operational Logging" name="mcp_auth_block">
+                        <setting id="mcp_allow_apikeys_setting" help="Optional fallback accepting standard Odoo res.users.apikeys on /mcp. Keep OFF to enforce dedicated btwmcp_ tokens.">
+                            <field name="mcp_allow_odoo_apikeys"/>
+                            <div class="content-group" invisible="not mcp_allow_odoo_apikeys">
+                                <label for="mcp_default_apikey_policy_id" class="me-2"/>
+                                <field name="mcp_default_apikey_policy_id"/>
+                            </div>
+                        </setting>
+                        <setting id="mcp_log_retention_setting" help="Retention window in days for lightweight operational request logs.">
+                            <field name="mcp_log_retention_days"/>
+                        </setting>
+                    </block>
+                </app>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="action_btwidea_mcp_settings" model="ir.actions.act_window">
+        <field name="name">Settings</field>
+        <field name="res_model">res.config.settings</field>
+        <field name="view_mode">form</field>
+        <field name="target">inline</field>
+        <field name="context">{'module': 'btwidea_mcp_server', 'bin_size': False}</field>
+    </record>
+</odoo>

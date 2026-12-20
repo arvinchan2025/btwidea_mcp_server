@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_btwidea_mcp_log_list" model="ir.ui.view">
+        <field name="name">btwidea.mcp.log.list</field>
+        <field name="model">btwidea.mcp.log</field>
+        <field name="arch" type="xml">
+            <list string="MCP Operational Logs" create="0" edit="0" decoration-danger="status == 'error'" decoration-warning="status == 'denied'">
+                <field name="create_date"/>
+                <field name="status"/>
+                <field name="rpc_method"/>
+                <field name="tool_name"/>
+                <field name="model_name"/>
+                <field name="reason_code"/>
+                <field name="user_id"/>
+                <field name="token_id"/>
+                <field name="client_ip"/>
+                <field name="protocol_version"/>
+                <field name="duration_ms"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_btwidea_mcp_log_form" model="ir.ui.view">
+        <field name="name">btwidea.mcp.log.form</field>
+        <field name="model">btwidea.mcp.log</field>
+        <field name="arch" type="xml">
+            <form string="MCP Log Entry" create="0" edit="0">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="create_date"/>
+                            <field name="status"/>
+                            <field name="reason_code"/>
+                            <field name="message"/>
+                            <field name="duration_ms"/>
+                        </group>
+                        <group>
+                            <field name="rpc_method"/>
+                            <field name="tool_name"/>
+                            <field name="model_name"/>
+                            <field name="protocol_version"/>
+                            <field name="user_id"/>
+                            <field name="token_id"/>
+                            <field name="policy_id"/>
+                            <field name="client_ip"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_btwidea_mcp_log_search" model="ir.ui.view">
+        <field name="name">btwidea.mcp.log.search</field>
+        <field name="model">btwidea.mcp.log</field>
+        <field name="arch" type="xml">
+            <search string="Search MCP Logs">
+                <field name="tool_name"/>
+                <field name="model_name"/>
+                <field name="reason_code"/>
+                <field name="user_id"/>
+                <field name="client_ip"/>
+                <filter string="Denied" name="filter_denied" domain="[('status', '=', 'denied')]"/>
+                <filter string="Errors" name="filter_error" domain="[('status', '=', 'error')]"/>
+                <filter string="Allowed" name="filter_ok" domain="[('status', '=', 'ok')]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_btwidea_mcp_log" model="ir.actions.act_window">
+        <field name="name">Request Logs</field>
+        <field name="res_model">btwidea.mcp.log</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

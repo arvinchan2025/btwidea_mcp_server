@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="module_category_btwidea_mcp" model="ir.module.category">
+        <field name="name">MCP Server</field>
+        <field name="description">Manage default-deny Model Context Protocol policies and tokens.</field>
+        <field name="sequence">50</field>
+    </record>
+
+    <record id="group_mcp_admin" model="res.groups">
+        <field name="name">Administrator</field>
+        <field name="category_id" ref="module_category_btwidea_mcp"/>
+        <field name="implied_ids" eval="[(4, ref('base.group_system'))]"/>
+        <field name="users" eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"/>
+    </record>
+</odoo>

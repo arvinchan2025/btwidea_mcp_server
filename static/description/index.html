@@ -1,0 +1,74 @@
+<section style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; color: #0F172A; line-height: 1.6; max-width: 960px; margin: 0 auto;">
+    <div style="background: #0F172A; color: #FFFFFF; padding: 36px 32px; border-radius: 12px; border-left: 8px solid #14B8A6; margin-bottom: 24px;">
+        <div style="font-size: 14px; font-weight: 700; color: #14B8A6; letter-spacing: 0.05em; text-transform: uppercase; margin-bottom: 8px;">
+            b. BTWIdea &middot; Open Source (LGPL-3)
+        </div>
+        <h1 style="margin: 0 0 10px 0; font-size: 32px; color: #FFFFFF;">BTWIdea MCP Server</h1>
+        <p style="margin: 0; font-size: 17px; color: #CBD5E1;">
+            Default-deny, fine-grained Model Context Protocol (MCP) server for Odoo 18 &mdash; built for Odoo 19/20 readiness with zero <code>sudo()</code> execution.
+        </p>
+    </div>
+
+    <h2 style="color: #0F172A; border-bottom: 2px solid #14B8A6; padding-bottom: 6px;">Why Choose Default-Deny?</h2>
+    <p style="color: #334155;">
+        Connecting AI assistants (Claude Desktop, Cursor, VS Code Copilot, ChatGPT, and custom agents) to an ERP with global API keys or unrestricted <code>execute_kw</code> creates unnecessary blast radius.
+        <strong>BTWIdea MCP Server</strong> fails closed at every layer:
+    </p>
+
+    <table style="width: 100%; border-collapse: collapse; margin: 16px 0 24px 0; font-size: 14px;">
+        <thead>
+            <tr style="background: #0F172A; color: #FFFFFF;">
+                <th style="padding: 10px 12px; text-align: left;">Security Layer</th>
+                <th style="padding: 10px 12px; text-align: left;">Guarantee</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr style="background: #F8FAFC;">
+                <td style="padding: 10px 12px; border-bottom: 1px solid #E2E8F0; font-weight: 600;">1. Transport &amp; Origin</td>
+                <td style="padding: 10px 12px; border-bottom: 1px solid #E2E8F0;">Global kill-switch defaults OFF (<code>503</code>); strict <code>Origin</code> checks defend against DNS rebinding (<code>403</code>); rejects JSON-RPC batching.</td>
+            </tr>
+            <tr>
+                <td style="padding: 10px 12px; border-bottom: 1px solid #E2E8F0; font-weight: 600;">2. Scoped Tokens</td>
+                <td style="padding: 10px 12px; border-bottom: 1px solid #E2E8F0;">Dedicated <code>btwmcp_</code> bearer tokens stored only as SHA-256 hashes (shown once), with expiry, revocation, IP/CIDR allowlist, and rate limits.</td>
+            </tr>
+            <tr style="background: #F8FAFC;">
+                <td style="padding: 10px 12px; border-bottom: 1px solid #E2E8F0; font-weight: 600;">3. Policy Engine</td>
+                <td style="padding: 10px 12px; border-bottom: 1px solid #E2E8F0;">Unlisted models and writes denied by default; anti-oracle domain validation; prefix <code>&amp;</code> domain merge; binary fields excluded unless allowlisted; byte-budget pagination.</td>
+            </tr>
+            <tr>
+                <td style="padding: 10px 12px; border-bottom: 1px solid #E2E8F0; font-weight: 600;">4. Native Odoo ACLs</td>
+                <td style="padding: 10px 12px; border-bottom: 1px solid #E2E8F0;">Strict <code>su=False</code> execution under the token user&rsquo;s ACLs, record rules, and intersected multi-company context.</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2 style="color: #0F172A; border-bottom: 2px solid #14B8A6; padding-bottom: 6px;">Highlights</h2>
+    <ul style="color: #334155; padding-left: 20px;">
+        <li><strong>Dual-Era MCP Compliance</strong>: Single Streamable HTTP <code>/mcp</code> endpoint supporting stateless <code>2026-07-28</code> plus negotiated <code>2025-11-25</code>, <code>2025-06-18</code>, and <code>2025-03-26</code>.</li>
+        <li><strong>Effective Permission Preview Wizard</strong>: Inspect effective companies, visible tools, and live <code>ALLOW</code> / <code>DENY</code> verdicts (policy + native Odoo ACL) directly on each token.</li>
+        <li><strong>Copy-Ready Client Onboarding</strong>: Built-in configuration snippets for Claude / Cursor, VS Code (<code>.vscode/mcp.json</code>), and a one-command <code>curl</code> / Python smoke test.</li>
+        <li><strong>Odoo 18 / 19 / 20 Roadmap</strong>: Version-agnostic <code>mcp_core/</code> engine, standalone stdio bridge for Odoo 19/20 JSON-2 API (<code>/json/2/&lt;model&gt;/&lt;method&gt;</code>), and Odoo 20 <code>ir.access</code> reference template.</li>
+        <li><strong>Transparent Open-Source / Pro Boundary</strong>: Full core security, token scoping, preview wizard, and operational logging are LGPL-3. Optional enterprise extensions (OAuth 2.1, immutable diff audit trail, write approval queue, custom workflow tools) plug in cleanly via <code>mcp_core/hooks.py</code>.</li>
+    </ul>
+
+    <h2 style="color: #0F172A; border-bottom: 2px solid #14B8A6; padding-bottom: 6px; margin-top: 28px;">Screenshots (Odoo 18)</h2>
+    <div style="margin: 16px 0;">
+        <p style="font-weight: 600; margin: 12px 0 6px 0;">1. Default-Deny Policy &amp; Model Rules</p>
+        <img src="screenshots/01_policy_rules.png" alt="Default-Deny Policy Rules" style="width: 100%; border: 1px solid #CBD5E1; border-radius: 8px;"/>
+        <p style="font-weight: 600; margin: 18px 0 6px 0;">2. Scoped Tokens, IP Allowlist &amp; Copy-Ready Client Configs</p>
+        <img src="screenshots/02_token_snippets.png" alt="Scoped MCP Token and Client Snippets" style="width: 100%; border: 1px solid #CBD5E1; border-radius: 8px;"/>
+        <p style="font-weight: 600; margin: 18px 0 6px 0;">3. Effective Permission Preview Wizard (Policy + Live Odoo ACL)</p>
+        <img src="screenshots/03_permission_preview.png" alt="Effective Permission Preview Wizard" style="width: 100%; border: 1px solid #CBD5E1; border-radius: 8px;"/>
+        <p style="font-weight: 600; margin: 18px 0 6px 0;">4. Operational Request Logs with Exact Denial Reason Codes</p>
+        <img src="screenshots/04_request_logs.png" alt="MCP Request Logs with Denial Reason Codes" style="width: 100%; border: 1px solid #CBD5E1; border-radius: 8px;"/>
+    </div>
+
+    <div style="background: #F1F5F9; padding: 18px 20px; border-radius: 10px; margin-top: 24px; font-size: 14px;">
+        <strong>Support &amp; Resources:</strong>
+        <a href="https://odoo.btwidea.com/" style="color: #0F766E; font-weight: 600; text-decoration: none;">odoo.btwidea.com</a>
+        &middot;
+        <a href="https://odoo.btwidea.com/support/" style="color: #0F766E; font-weight: 600; text-decoration: none;">Support</a>
+        &middot;
+        <a href="https://tally.so/r/e5AW90" style="color: #0F766E; font-weight: 600; text-decoration: none;">Contact Form</a>
+    </div>
+</section>

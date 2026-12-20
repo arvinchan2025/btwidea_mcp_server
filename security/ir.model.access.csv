@@ -1,0 +1,7 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_btwidea_mcp_policy_admin,btwidea.mcp.policy.admin,model_btwidea_mcp_policy,group_mcp_admin,1,1,1,1
+access_btwidea_mcp_model_rule_admin,btwidea.mcp.model.rule.admin,model_btwidea_mcp_model_rule,group_mcp_admin,1,1,1,1
+access_btwidea_mcp_token_admin,btwidea.mcp.token.admin,model_btwidea_mcp_token,group_mcp_admin,1,1,1,1
+access_btwidea_mcp_token_wizard_admin,btwidea.mcp.token.reveal.wizard.admin,model_btwidea_mcp_token_reveal_wizard,group_mcp_admin,1,1,1,1
+access_btwidea_mcp_perm_preview_admin,btwidea.mcp.permission.preview.wizard.admin,model_btwidea_mcp_permission_preview_wizard,group_mcp_admin,1,1,1,1
+access_btwidea_mcp_log_admin,btwidea.mcp.log.admin,model_btwidea_mcp_log,group_mcp_admin,1,0,0,1

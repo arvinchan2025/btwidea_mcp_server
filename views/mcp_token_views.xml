@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_btwidea_mcp_token_list" model="ir.ui.view">
+        <field name="name">btwidea.mcp.token.list</field>
+        <field name="model">btwidea.mcp.token</field>
+        <field name="arch" type="xml">
+            <list string="MCP Access Tokens" decoration-muted="revoked or not active">
+                <field name="name"/>
+                <field name="token_prefix"/>
+                <field name="user_id"/>
+                <field name="policy_id"/>
+                <field name="rate_limit_per_min"/>
+                <field name="expires_at"/>
+                <field name="last_used_at"/>
+                <field name="revoked"/>
+                <field name="active"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_btwidea_mcp_token_form" model="ir.ui.view">
+        <field name="name">btwidea.mcp.token.form</field>
+        <field name="model">btwidea.mcp.token</field>
+        <field name="arch" type="xml">
+            <form string="MCP Access Token">
+                <header>
+                    <button name="action_rotate_token"
+                            type="object"
+                            string="Generate / Rotate Secret"
+                            class="btn-primary"/>
+                    <button name="action_preview_permissions"
+                            type="object"
+                            string="Preview Permissions"
+                            class="btn-secondary"/>
+                    <button name="action_revoke_token"
+                            type="object"
+                            string="Revoke Token"
+                            class="btn-secondary"
+                            invisible="revoked"/>
+                </header>
+                <sheet>
+                    <div class="alert alert-warning" role="alert" invisible="not revoked">
+                        This token has been revoked and cannot be used to access <code>/mcp</code>.
+                    </div>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="e.g. Claude Desktop — CRM Analyst"/></h1>
+                    </div>
+                    <group>
+                        <group string="Binding &amp; Scope">
+                            <field name="user_id"/>
+                            <field name="policy_id"/>
+                            <field name="allowed_company_ids" widget="many2many_tags"/>
+                            <field name="active"/>
+                        </group>
+                        <group string="Security &amp; Status">
+                            <field name="token_prefix"/>
+                            <field name="expires_at"/>
+                            <field name="rate_limit_per_min"/>
+                            <field name="revoked" readonly="1"/>
+                            <field name="revoked_at"/>
+                            <field name="last_used_at"/>
+                            <field name="last_client_ip"/>
+                        </group>
+                    </group>
+                    <group string="Optional IP / CIDR Allowlist">
+                        <field name="allowed_ips" placeholder="One IP or CIDR per line, e.g. 127.0.0.1&#10;10.0.0.0/8"/>
+                    </group>
+                    <notebook>
+                        <page string="Claude / Cursor / Generic">
+                            <field name="config_snippet" widget="text" readonly="1" nolabel="1"/>
+                        </page>
+                        <page string="VS Code (.vscode/mcp.json)">
+                            <field name="vscode_config_snippet" widget="text" readonly="1" nolabel="1"/>
+                        </page>
+                        <page string="curl Smoke Test">
+                            <field name="curl_smoke_snippet" widget="text" readonly="1" nolabel="1"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_btwidea_mcp_permission_preview_wizard_form" model="ir.ui.view">
+        <field name="name">btwidea.mcp.permission.preview.wizard.form</field>
+        <field name="model">btwidea.mcp.permission.preview.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Effective Permission Preview">
+                <group string="Token Scope">
+                    <group>
+                        <field name="token_id"/>
+                        <field name="user_id"/>
+                        <field name="policy_id"/>
+                    </group>
+                    <group>
+                        <field name="token_status"/>
+                        <field name="effective_companies"/>
+                    </group>
+                </group>
+                <group string="Interactive Access Probe (Policy + Live Odoo ACL)">
+                    <group>
+                        <field name="test_model_name" placeholder="e.g. res.partner or ir.config_parameter"/>
+                        <field name="test_operation"/>
+                        <field name="test_field_name" placeholder="optional, e.g. password or email"/>
+                    </group>
+                    <group>
+                        <field name="probe_verdict"/>
+                        <field name="probe_detail"/>
+                    </group>
+                </group>
+                <notebook>
+                    <page string="Visible MCP Tools">
+                        <field name="visible_tools" readonly="1" nolabel="1"/>
+                    </page>
+                    <page string="Allowlisted Models">
+                        <field name="allowed_models_summary" readonly="1" nolabel="1"/>
+                    </page>
+                </notebook>
+                <footer>
+                    <button name="action_recheck" type="object" string="Re-check" class="btn-primary"/>
+                    <button string="Close" special="cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_btwidea_mcp_token_reveal_wizard_form" model="ir.ui.view">
+        <field name="name">btwidea.mcp.token.reveal.wizard.form</field>
+        <field name="model">btwidea.mcp.token.reveal.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Copy Your MCP Token (Shown Once)">
+                <div class="alert alert-warning" role="alert">
+                    <field name="warning" readonly="1" nolabel="1"/>
+                </div>
+                <group>
+                    <field name="token_name"/>
+                    <field name="plaintext_token" widget="CopyClipboardChar"/>
+                </group>
+                <footer>
+                    <button name="action_close" type="object" string="I Have Saved This Token" class="btn-primary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_btwidea_mcp_token" model="ir.actions.act_window">
+        <field name="name">Access Tokens</field>
+        <field name="res_model">btwidea.mcp.token</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

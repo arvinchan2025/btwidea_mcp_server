@@ -1,0 +1,48 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master, "18.0", "19.0", "20.0"]
+  pull_request:
+
+jobs:
+  unit-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run pure-Python mcp_core and JSON-2 bridge tests
+        run: python -m unittest tests/test_mcp_core_unit.py tests/test_json2_bridge_unit.py -v
+
+  odoo18-integration:
+    runs-on: ubuntu-latest
+    services:
+      db:
+        image: postgres:16
+        env:
+          POSTGRES_DB: postgres
+          POSTGRES_USER: odoo
+          POSTGRES_PASSWORD: odoo
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+        ports:
+          - 5432:5432
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: addons/btwidea_mcp_server
+      - name: Run Odoo 18 install and HttpCase integration tests
+        run: |
+          docker run --rm --network host \
+            -v "$PWD/addons:/mnt/extra-addons:ro" \
+            -e HOST=127.0.0.1 -e USER=odoo -e PASSWORD=odoo \
+            odoo:18.0 \
+            odoo --db_host=127.0.0.1 --db_user=odoo --db_password=odoo \
+            -d test_mcp_ci --init=btwidea_mcp_server \
+            --test-enable --test-tags=/btwidea_mcp_server \
+            --stop-after-init --without-demo=all

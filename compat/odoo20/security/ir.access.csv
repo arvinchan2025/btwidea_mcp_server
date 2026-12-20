@@ -1,0 +1,9 @@
+# Reference unified Odoo 20 `ir.access` template (NOT loaded by Odoo 18.0 manifest).
+# Odoo 20 merges `ir.model.access` and `ir.rule` into `ir.access` with operation codes.
+# Verify exact column names against your target Odoo 20.0 build before enabling.
+id,name,model_id:id,group_id:id,operations,domain
+access_btwidea_mcp_policy_admin,btwidea.mcp.policy.admin,model_btwidea_mcp_policy,group_mcp_admin,read;write;create;unlink,
+access_btwidea_mcp_model_rule_admin,btwidea.mcp.model.rule.admin,model_btwidea_mcp_model_rule,group_mcp_admin,read;write;create;unlink,
+access_btwidea_mcp_token_admin,btwidea.mcp.token.admin,model_btwidea_mcp_token,group_mcp_admin,read;write;create;unlink,
+access_btwidea_mcp_token_wizard_admin,btwidea.mcp.token.reveal.wizard.admin,model_btwidea_mcp_token_reveal_wizard,group_mcp_admin,read;write;create;unlink,
+access_btwidea_mcp_log_admin,btwidea.mcp.log.admin,model_btwidea_mcp_log,group_mcp_admin,read;unlink,

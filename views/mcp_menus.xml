@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_btwidea_mcp_root"
+              name="MCP Server"
+              groups="btwidea_mcp_server.group_mcp_admin"
+              sequence="95"/>
+
+    <menuitem id="menu_btwidea_mcp_tokens"
+              name="Access Tokens"
+              parent="menu_btwidea_mcp_root"
+              action="action_btwidea_mcp_token"
+              sequence="10"/>
+
+    <menuitem id="menu_btwidea_mcp_policies"
+              name="Policies"
+              parent="menu_btwidea_mcp_root"
+              action="action_btwidea_mcp_policy"
+              sequence="20"/>
+
+    <menuitem id="menu_btwidea_mcp_logs"
+              name="Request Logs"
+              parent="menu_btwidea_mcp_root"
+              action="action_btwidea_mcp_log"
+              sequence="30"/>
+
+    <menuitem id="menu_btwidea_mcp_settings"
+              name="Settings"
+              parent="menu_btwidea_mcp_root"
+              action="action_btwidea_mcp_settings"
+              sequence="90"/>
+</odoo>

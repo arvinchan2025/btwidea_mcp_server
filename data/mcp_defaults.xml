@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <!-- Fail-closed defaults: server disabled and native Odoo API keys rejected until explicitly opted in. -->
+    <record id="param_mcp_enabled" model="ir.config_parameter">
+        <field name="key">btwidea_mcp_server.enabled</field>
+        <field name="value">False</field>
+    </record>
+    <record id="param_mcp_allow_odoo_apikeys" model="ir.config_parameter">
+        <field name="key">btwidea_mcp_server.allow_odoo_apikeys</field>
+        <field name="value">False</field>
+    </record>
+    <record id="param_mcp_log_retention_days" model="ir.config_parameter">
+        <field name="key">btwidea_mcp_server.log_retention_days</field>
+        <field name="value">30</field>
+    </record>
+
+    <!-- Starter empty policy (default-deny: zero models exposed until admin adds rules). -->
+    <record id="policy_default_deny" model="btwidea.mcp.policy">
+        <field name="name">Default-Deny Starter (Empty)</field>
+        <field name="active">True</field>
+        <field name="description">Starter fail-closed policy with zero models allowlisted. Add explicit model rules or click "Add Read-Only Partner Preset" to begin.</field>
+    </record>
+</odoo>
