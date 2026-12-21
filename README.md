@@ -1,6 +1,11 @@
 # BTWIdea MCP Server (`btwidea_mcp_server`)
 
-**Default-deny, fine-grained Model Context Protocol (MCP) server for Odoo 18 (Odoo 19 / 20 ready).**
+[![CI](https://github.com/arvinchan2025/btwidea_mcp_server/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/arvinchan2025/btwidea_mcp_server/actions/workflows/ci.yml)
+![Odoo 18 | 19 | 20](https://img.shields.io/badge/Odoo-18.0%20%7C%2019.0%20%7C%2020.0-714B67)
+![MCP 2026-07-28 + 2025-11-25](https://img.shields.io/badge/MCP-2026--07--28%20%7C%202025--11--25-0F766E)
+![License LGPL-3](https://img.shields.io/badge/License-LGPL--3-14B8A6)
+
+**Default-deny, fine-grained Model Context Protocol (MCP) server for Odoo 18, 19, and 20.**
 
 Built by [BTWideas](https://odoo.btwidea.com/) (parent studio: [btwidea.com](https://btwidea.com/)) as an open-source (`LGPL-3`) foundation for connecting AI assistants (Claude Desktop, Claude Code, Cursor, VS Code Copilot, ChatGPT, MCP Inspector, and custom agents) to Odoo without handing them unrestricted ERP credentials.
 
